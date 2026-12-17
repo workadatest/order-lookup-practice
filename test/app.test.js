@@ -35,3 +35,9 @@ test("search finds matching orders", async () => {
   const body = await (await fetch(`${base}/search?q=a100`)).json();
   assert.equal(body.length, 4);
 });
+
+test("search escapes HTML in the query", async () => {
+  const res = await fetch(`${base}/search?q=<script>x</script>`);
+  const html = await res.text();
+  assert.ok(!html.includes("<script>"));
+});

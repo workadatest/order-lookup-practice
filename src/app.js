@@ -20,7 +20,7 @@ app.get("/search", (req, res) => {
   const q = String(req.query.q ?? "");
   const hits = orders.filter((o) => o.id.includes(q.toUpperCase()));
   if (hits.length === 0) {
-    return res.send(`<p>No orders found for: ${q}</p>`);
+    return res.send(`<p>No orders found for: ${_.escape(q)}</p>`);
   }
   res.json(hits);
 });
