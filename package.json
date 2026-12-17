@@ -1,0 +1,17 @@
+{
+  "name": "order-lookup",
+  "version": "1.0.0",
+  "description": "Small order lookup service for a demo shop.",
+  "type": "module",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lodash": "4.17.20"
+  }
+}
